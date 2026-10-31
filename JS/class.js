@@ -1,15 +1,25 @@
+
+
+ /**
+     * Récupère la langue de la page et le bouton, puis initialise ce dernier.
+     */
 class LanguageManager {
+   
     constructor() {
+       
         this.currentLanguage = document.documentElement.lang || 'fr';
+       
         this.button = document.getElementById('language-toggle');
         this.init();
     }
 
+    
     init() {
         this.updateButton();
         this.button.addEventListener('click', () => this.goToOtherLanguage());
     }
 
+   
     goToOtherLanguage() {
         const target = this.button.dataset.target;
         if (target) {
@@ -17,6 +27,7 @@ class LanguageManager {
         }
     }
 
+   
     updateButton() {
         const nextLanguage = this.currentLanguage === 'fr' ? 'En' : 'Fr';
         this.button.textContent = nextLanguage;
@@ -28,16 +39,25 @@ class LanguageManager {
     }
 }
 
+/**
+ * Gère le thème clair / sombre du site et le bouton qui permet de le changer.
+ * Le choix de l'utilisateur est sauvegardé dans le localStorage (clé 'portfolio-theme').
+ */
+
 class ThemeManager {
+  
     constructor() {
 
+        
         this.currentTheme = localStorage.getItem('portfolio-theme') ||
             (typeof getSystemTheme === 'function' ? getSystemTheme() : 'dark');
+       
         this.button = document.getElementById('theme-toggle');
         document.documentElement.setAttribute('data-theme', this.currentTheme);
         this.init();
     }
 
+    
     init() {
         this.updateButton();
         this.button.addEventListener('click', () => this.toggleTheme());
@@ -49,11 +69,13 @@ class ThemeManager {
         });
     }
 
+    
     toggleTheme() {
         const newTheme = this.currentTheme === 'dark' ? 'light' : 'dark';
         this.setTheme(newTheme);
     }
 
+    
     setTheme(theme) {
         this.currentTheme = theme;
         document.documentElement.setAttribute('data-theme', theme);
@@ -63,12 +85,14 @@ class ThemeManager {
         localStorage.setItem('portfolio-theme', theme);
     }
 
+    
     resetToSystem() {
         localStorage.removeItem('portfolio-theme');
         const systemTheme = typeof getSystemTheme === 'function' ? getSystemTheme() : 'dark';
         this.setTheme(systemTheme);
     }
 
+   
     updateButton() {
         const currentLanguage = document.documentElement.lang || 'fr';
 
