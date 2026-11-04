@@ -26,7 +26,7 @@
 const ACTIVITY_START_DATE = '2025-06-30';
 
 /**
- * Calcule le temps écoulé entre la date  et aujourd'hui.
+ * Calcule le temps écoulé entre la date de la pratique regulière de la programmation et aujourd'hui.
  *
  * @param {string} startDateStr - Date de début au format 'AAAA-MM-JJ'.
  * @returns {{months: number, days: number}} Le nombre de mois complets et de jours restants.
