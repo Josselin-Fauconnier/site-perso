@@ -33,17 +33,31 @@ const ACTIVITY_START_DATE = '2025-06-30';
  */
 
 function getActivityDuration(startDateStr) {
-    const start = new Date(startDateStr);
+    // Découpage manuel pour éviter que new Date('AAAA-MM-JJ') soit interprété en UTC.
+    const [startYear, startMonth, startDay] = startDateStr.split('-').map(Number);
     const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
-    let months = (now.getFullYear() - start.getFullYear()) * 12 + (now.getMonth() - start.getMonth());
-    let days = now.getDate() - start.getDate();
-
-    if (days < 0) {
-        months--;
-        const previousMonth = new Date(now.getFullYear(), now.getMonth(), 0);
-        days += previousMonth.getDate();
+    /**
+     * Retourne la date de départ décalée de n mois, ramenée au dernier jour
+     * du mois si ce jour n'existe pas (ex. 30 février → 28 février).
+     *
+     * @param {number} n - Nombre de mois à ajouter à la date de départ.
+     * @returns {Date} La date anniversaire correspondante.
+     */
+    function getAnniversary(n) {
+        const lastDayOfMonth = new Date(startYear, startMonth - 1 + n + 1, 0).getDate();
+        return new Date(startYear, startMonth - 1 + n, Math.min(startDay, lastDayOfMonth));
     }
+
+    let months = (today.getFullYear() - startYear) * 12 + (today.getMonth() - (startMonth - 1));
+
+    if (getAnniversary(months) > today) {
+        months--;
+    }
+
+    const MS_PER_DAY = 24 * 60 * 60 * 1000;
+    const days = Math.round((today - getAnniversary(months)) / MS_PER_DAY);
 
     return { months, days };
 }

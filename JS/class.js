@@ -64,7 +64,7 @@ class ThemeManager {
 
         window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
             if (!localStorage.getItem('portfolio-theme')) {
-                this.setTheme(e.matches ? 'dark' : 'light');
+                this.setTheme(e.matches ? 'dark' : 'light', false);
             }
         });
     }
@@ -76,20 +76,29 @@ class ThemeManager {
     }
 
     
-    setTheme(theme) {
+    /**
+     * Applique un thème à la page.
+     *
+     * @param {'dark' | 'light'} theme - Le thème à appliquer.
+     * @param {boolean} [save=true] - true pour enregistrer le choix dans le localStorage,
+     *   false pour simplement suivre le thème du système sans le mémoriser.
+     */
+    setTheme(theme, save = true) {
         this.currentTheme = theme;
         document.documentElement.setAttribute('data-theme', theme);
 
         this.updateButton();
 
-        localStorage.setItem('portfolio-theme', theme);
+        if (save) {
+            localStorage.setItem('portfolio-theme', theme);
+        }
     }
 
-    
+
     resetToSystem() {
         localStorage.removeItem('portfolio-theme');
         const systemTheme = typeof getSystemTheme === 'function' ? getSystemTheme() : 'dark';
-        this.setTheme(systemTheme);
+        this.setTheme(systemTheme, false);
     }
 
    
