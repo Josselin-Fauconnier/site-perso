@@ -10,8 +10,11 @@
     --button-bg: #f0f0f0;
     --button-text: #333333;
     --button-border: #cccccc;
+    --nav-link-bg: var(--button-bg);
+    --nav-link-border: var(--button-border);
+    --nav-link-text: var(--text-color);
 
-    
+
     --dark-bg: #1a1a1a;
     --dark-text: #ffffff;
     --dark-button-bg: #333333;
@@ -30,6 +33,9 @@
         --button-bg: var(--dark-button-bg);
         --button-text: var(--dark-button-text);
         --button-border: var(--dark-button-border);
+        --nav-link-bg: var(--dark-nav-link-bg);
+        --nav-link-border: var(--dark-nav-link-border);
+        --nav-link-text: var(--dark-nav-link-text);
     }
 }
 
@@ -67,6 +73,9 @@
     --button-bg: #f0f0f0;
     --button-text: #333333;
     --button-border: #cccccc;
+    --nav-link-bg: var(--button-bg);
+    --nav-link-border: var(--button-border);
+    --nav-link-text: var(--text-color);
 }
 
 
@@ -76,24 +85,9 @@
     --button-bg: var(--dark-button-bg);
     --button-text: var(--dark-button-text);
     --button-border: var(--dark-button-border);
-}
-
-[data-theme="dark"] .nav-link,
-[data-theme="dark"] .nav-link:visited {
-    background-color: var(--dark-nav-link-bg);
-    border-color: var(--dark-nav-link-border);
-    color: var(--dark-nav-link-text);
-}
-
-
-
-@media (prefers-color-scheme: dark) {
-    .nav-link,
-    .nav-link:visited {
-        background-color: var(--dark-nav-link-bg);
-        border-color: var(--dark-nav-link-border);
-        color: var(--dark-nav-link-text);
-    }
+    --nav-link-bg: var(--dark-nav-link-bg);
+    --nav-link-border: var(--dark-nav-link-border);
+    --nav-link-text: var(--dark-nav-link-text);
 }
 
 
@@ -181,10 +175,11 @@ a {
 }
 
 
-.nav-link {
-    background-color: var(--button-bg);
-    color: var(--text-color);
-    border: 1px solid var(--button-border);
+.nav-link,
+.nav-link:visited {
+    background-color: var(--nav-link-bg);
+    color: var(--nav-link-text);
+    border: 1px solid var(--nav-link-border);
     padding: 10px 20px;
     border-radius: 5px;
     font-size: 14px;
