@@ -1,6 +1,6 @@
 const trad = {
     fr: {
-        'other-language': 'En',
+        'other-language': 'EN',
         'switch-language': 'Passer en anglais',
         'theme-dark': 'Sombre',
         'theme-light': 'Clair',
@@ -9,7 +9,7 @@ const trad = {
     },
 
     en: {
-        'other-language': 'Fr',
+        'other-language': 'FR',
         'switch-language': 'Switch to French',
         'theme-dark': 'Dark',
         'theme-light': 'Light',
