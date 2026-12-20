@@ -1,14 +1,11 @@
 
 
  /**
-     * Récupère la langue de la page et le bouton, puis initialise ce dernier.
+     * Gère le bouton qui mène à la version de la page dans l'autre langue.
      */
 class LanguageManager {
    
     constructor() {
-       
-        this.currentLanguage = document.documentElement.lang || 'fr';
-       
         this.button = document.getElementById('language-toggle');
         this.init();
     }
@@ -29,13 +26,9 @@ class LanguageManager {
 
    
     updateButton() {
-        const nextLanguage = this.currentLanguage === 'fr' ? 'En' : 'Fr';
-        this.button.textContent = nextLanguage;
-
-        const titleKey = this.currentLanguage === 'fr' ? 'switch-to-english' : 'switch-to-french';
-        const title = trad[this.currentLanguage]?.[titleKey] ||
-            (this.currentLanguage === 'fr' ? 'Passer en anglais' : 'Switch to French');
-        this.button.title = title;
+        const texts = getTexts();
+        this.button.textContent = texts['other-language'];
+        this.button.title = texts['switch-language'];
     }
 }
 
@@ -103,17 +96,10 @@ class ThemeManager {
 
    
     updateButton() {
-        const currentLanguage = document.documentElement.lang || 'fr';
-
-        const nextTheme = this.currentTheme === 'light' ?
-            (currentLanguage === 'fr' ? 'Sombre' : 'Dark') :
-            (currentLanguage === 'fr' ? 'Clair' : 'Light');
-        this.button.textContent = nextTheme;
-
-        const titleKey = this.currentTheme === 'light' ? 'switch-to-dark' : 'switch-to-light';
-        const title = trad[currentLanguage]?.[titleKey] ||
-            (this.currentTheme === 'light' ? 'Passer en mode sombre' : 'Passer en mode clair');
-        this.button.title = title;
+        const texts = getTexts();
+        const nextTheme = this.currentTheme === 'light' ? 'dark' : 'light';
+        this.button.textContent = texts[`theme-${nextTheme}`];
+        this.button.title = texts[`switch-to-${nextTheme}`];
     }
 }
 
