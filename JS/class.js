@@ -1,22 +1,17 @@
-
-
- /**
-     * Gère le bouton qui mène à la version de la page dans l'autre langue.
-     */
+/**
+ * Gère le bouton qui mène à la version de la page dans l'autre langue.
+ */
 class LanguageManager {
-   
     constructor() {
         this.button = document.getElementById('language-toggle');
         this.init();
     }
 
-    
     init() {
         this.updateButton();
         this.button.addEventListener('click', () => this.goToOtherLanguage());
     }
 
-   
     goToOtherLanguage() {
         const target = this.button.dataset.target;
         if (target) {
@@ -24,7 +19,6 @@ class LanguageManager {
         }
     }
 
-   
     updateButton() {
         const texts = getTexts();
         this.button.textContent = texts['other-language'];
@@ -38,19 +32,15 @@ class LanguageManager {
  */
 
 class ThemeManager {
-  
     constructor() {
-
-        
         this.currentTheme = localStorage.getItem('portfolio-theme') ||
             (typeof getSystemTheme === 'function' ? getSystemTheme() : 'dark');
-       
+
         this.button = document.getElementById('theme-toggle');
         document.documentElement.setAttribute('data-theme', this.currentTheme);
         this.init();
     }
 
-    
     init() {
         this.updateButton();
         this.button.addEventListener('click', () => this.toggleTheme());
@@ -62,13 +52,11 @@ class ThemeManager {
         });
     }
 
-    
     toggleTheme() {
         const newTheme = this.currentTheme === 'dark' ? 'light' : 'dark';
         this.setTheme(newTheme);
     }
 
-    
     /**
      * Applique un thème à la page.
      *
@@ -87,14 +75,6 @@ class ThemeManager {
         }
     }
 
-
-    resetToSystem() {
-        localStorage.removeItem('portfolio-theme');
-        const systemTheme = typeof getSystemTheme === 'function' ? getSystemTheme() : 'dark';
-        this.setTheme(systemTheme, false);
-    }
-
-   
     updateButton() {
         const texts = getTexts();
         const nextTheme = this.currentTheme === 'light' ? 'dark' : 'light';
@@ -103,11 +83,7 @@ class ThemeManager {
     }
 }
 
-
-
 document.addEventListener('DOMContentLoaded', () => {
     new LanguageManager();
-    const themeManager = new ThemeManager();
-
-    window.resetThemeToSystem = () => themeManager.resetToSystem();
+    new ThemeManager();
 });

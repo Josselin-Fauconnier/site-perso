@@ -1,9 +1,5 @@
-/**
- * Applique le thème sauvegardé dans le localStorage dès le chargement du script,
- * et expose getSystemTheme sur window pour les autres scripts.
- */
-(function() {
 
+(function() {
     /**
      * Détecte le thème de couleur préféré du système de l'utilisateur .
      *
@@ -81,7 +77,6 @@ function formatActivityDuration(months, days, lang) {
     return `${months} mois et ${days} ${dayLabel}`;
 }
 
-
 document.addEventListener('DOMContentLoaded', () => {
     const activityDurationEl = document.getElementById('activity-duration');
     if (activityDurationEl) {
@@ -90,6 +85,3 @@ document.addEventListener('DOMContentLoaded', () => {
         activityDurationEl.textContent = formatActivityDuration(months, days, lang);
     }
 });
-
-
-

@@ -1,12 +1,11 @@
 {
   "name": "site-perso",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "description": "Portfolio de Josselin Fauconnier (FR/EN)",
   "scripts": {
     "start": "serve . -l 3006",
     "test": "playwright test"
-
   },
   "keywords": [],
   "author": "",

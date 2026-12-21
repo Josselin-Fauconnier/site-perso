@@ -21,7 +21,7 @@ const trad = {
 /**
  * Retourne les textes dans la langue de la page, ou en français si elle n'est pas traduite.
  *
- * @returns {Object<string, string>} 
+ * @returns {Object<string, string>}
  */
 function getTexts() {
     return trad[document.documentElement.lang] ?? trad.fr;
